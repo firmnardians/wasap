@@ -80,18 +80,20 @@ export default function BulkPage() {
 				) : (
 					<Center>
 						<div className='mb-2'>
-							<h4 className='m-0 fw-bold'>UPLOAD FILE CSV</h4>
+							<h4 className='m-0 fw-bold'>Multiple Nomor</h4>
 							<p>
 								Download templatenya{' '}
-								<a download href='/wasap-template.csv'>
+								<a target='_blank' href='https://saiki.link/fqc6k' rel='noreferrer'>
 									disini
-								</a>
+								</a>{' '}
+								dan pilih format CSV.
 							</p>
 						</div>
 
-						<form id='myForm'>
-							<input type='file' id='csvFile' accept='.csv' onChange={(e) => handleChange(e)} />
-						</form>
+						<label htmlFor='files' className='custom-file-input'>
+							Pilih File CSV
+						</label>
+						<input accept='.csv' onChange={(e) => handleChange(e)} id='files' style={{ visibility: 'hidden' }} type='file' />
 					</Center>
 				)}
 			</div>

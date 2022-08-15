@@ -48,13 +48,28 @@ a {
 .pb-5 {
 	padding-bottom: 5px;
 }
+.custom-file-input {
+	display: inline-block;
+	border-radius: 2px;
+	padding: 10px 20px;
+	width: 100%;
+	outline: none;
+	white-space: nowrap;
+	cursor: pointer;
+	font-size: 16px;
+	background: var(--primary);
+	border: 1px solid var(--primary);
+	color: var(--white);
+	text-align: center;
+}
 
-/* @media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
-  body {
-    color: white;
-    background: black;
-  }
-} */
+.custom-file-input::-webkit-file-upload-button {
+	visibility: hidden;
+}
+
+.custom-file-input:hover::before {
+	border-color: black;
+}
+.custom-file-input:active::before {
+	background: -webkit-linear-gradient(top, #e3e3e3, #f9f9f9);
+}

@@ -40,6 +40,12 @@ export default function Dashboard() {
 			<main>
 				<CardCenter>
 					<h3 className='m-0'>Nomor telepon</h3>
+					<small>Pastikan kamu sudah mendownload aplikasi WhatsApp.</small>
+					<div>
+						<a target='_blank' href='https://www.whatsapp.com/download' rel='noreferrer'>
+							<small>Download Aplikasi WhatsApp</small>
+						</a>
+					</div>
 
 					<div className='pt-10'>
 						<Input onChange={(e) => setValue(e.target.value)} type='tel' placeholder='Taruh disini nomornya.' />
@@ -52,11 +58,9 @@ export default function Dashboard() {
 							</div>
 						)}
 					</div>
-
 					<div className='pt-10'>
 						<Button onClick={() => handleSubmit()} disabled={value.length === 0} title='Buka aplikasi WhatsApp' />
 					</div>
-
 					<div className='mt-4 d-flex align-items-center'>
 						<p className='m-0 pe-2'>Sekarang bisa kirim multiple nomor.</p>
 						<Link href='/bulk'>Cobain</Link>

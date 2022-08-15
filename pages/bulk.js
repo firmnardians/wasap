@@ -3,6 +3,7 @@ import Papa from 'papaparse';
 import { validateNumber } from '../helper';
 import { useRouter } from 'next/router';
 import Center from '../components/center';
+import Meta from '../meta';
 
 export default function BulkPage() {
 	const [dataSheet, setDataSheet] = useState([]);
@@ -34,53 +35,66 @@ export default function BulkPage() {
 	}
 
 	return (
-		<div className='w-100'>
-			{dataSheet.length > 0 ? (
-				<div className='px-4'>
-					<div className='mt-4'>
-						<table className='table'>
-							<thead>
-								<tr>
-									<th scope='col'>No</th>
-									<th scope='col'>WhatsApp</th>
-									<th scope='col'>Name</th>
-									<th scope='col'>Action</th>
-								</tr>
-							</thead>
-							<tbody>
-								{dataSheet.map((item, index) => {
-									return (
-										<tr key={index}>
-											<th scope='row'>{index + 1}</th>
-											<td>{item[0]}</td>
-											<td>{item[1]}</td>
-											<td className='pointer text-primary' onClick={() => handleSubmit(item[0], item[1])}>
-												Kirim
-											</td>
-										</tr>
-									);
-								})}
-							</tbody>
-						</table>
-					</div>
-				</div>
-			) : (
-				<Center>
-					<div className='mb-2'>
-						<h4 className='m-0'>Upload File CSV</h4>
-						<p>
-							Download tempalte nya{' '}
-							<a download href='/wasap-template.csv'>
-								disini
-							</a>
-						</p>
-					</div>
+		<Fragment>
+			<Meta title='Upload Multiple WhatsApp Number' desc='Upload Multiple WhatsApp Number' />
 
-					<form id='myForm'>
-						<input type='file' id='csvFile' accept='.csv' onChange={(e) => handleChange(e)} />
-					</form>
-				</Center>
-			)}
-		</div>
+			<div className='w-100'>
+				{dataSheet.length > 0 ? (
+					<div className='px-4'>
+						<div className='mt-4 border-bottom pb-4'>
+							<p className='m-0 text-center'>Pastikan kamu sudah mendownload aplikasi WhatsApp.</p>
+							<div>
+								<a target='_blank' href='https://www.whatsapp.com/download' rel='noreferrer'>
+									<p className='text-center m-0'>Download Aplikasi WhatsApp</p>
+								</a>
+							</div>
+						</div>
+
+						<div className='mt-4'>
+							<table className='table'>
+								<thead>
+									<tr>
+										<th scope='col'>No</th>
+										<th scope='col'>WhatsApp</th>
+										<th scope='col'>Name</th>
+										<th scope='col'>Action</th>
+									</tr>
+								</thead>
+								<tbody>
+									{dataSheet.map((item, index) => {
+										return (
+											<tr key={index}>
+												<th scope='row'>{index + 1}</th>
+												<td>{item[0]}</td>
+												<td>{item[1]}</td>
+												<td className='pointer text-primary' onClick={() => handleSubmit(item[0], item[1])}>
+													Kirim
+												</td>
+											</tr>
+										);
+									})}
+								</tbody>
+							</table>
+						</div>
+					</div>
+				) : (
+					<Center>
+						<div className='mb-2'>
+							<h4 className='m-0'>Upload File CSV</h4>
+							<p>
+								Download tempalte nya{' '}
+								<a download href='/wasap-template.csv'>
+									disini
+								</a>
+							</p>
+						</div>
+
+						<form id='myForm'>
+							<input type='file' id='csvFile' accept='.csv' onChange={(e) => handleChange(e)} />
+						</form>
+					</Center>
+				)}
+			</div>
+		</Fragment>
 	);
 }

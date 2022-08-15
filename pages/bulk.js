@@ -30,7 +30,7 @@ export default function BulkPage() {
 		const validate = validateNumber({ number: changeNumber });
 
 		if (validate !== false) {
-			router.push(`whatsapp://send?text=Hi, ${name}!!&phone=${validate}`);
+			router.push(`whatsapp://send?text=Hi, ${name}&phone=${validate}`);
 		}
 	}
 

@@ -2,7 +2,7 @@ import Image from 'next/image';
 import { Fragment } from 'react';
 import CardCenter from '../components/center';
 import Meta from '../meta';
-import styles from '../styles/Home.module.css';
+import styles from '../styles/index.module.css';
 import Button from '../components/button';
 import Link from 'next/link';
 

@@ -17,7 +17,6 @@ export default function BulkPage() {
 		const files = e.target.files;
 
 		if (files) {
-			console.log(files[0]);
 			Papa.parse(files[0], {
 				complete: function (results) {
 					setDataSheet(results.data);

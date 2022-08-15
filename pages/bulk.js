@@ -38,7 +38,7 @@ export default function BulkPage() {
 		<Fragment>
 			<Meta title='Upload Multiple WhatsApp Number' desc='Upload Multiple WhatsApp Number' />
 
-			<div className='w-100'>
+			<div className='p-0'>
 				{dataSheet.length > 0 ? (
 					<div className='px-4'>
 						<div className='mt-4 border-bottom pb-4'>
@@ -80,9 +80,9 @@ export default function BulkPage() {
 				) : (
 					<Center>
 						<div className='mb-2'>
-							<h4 className='m-0'>Upload File CSV</h4>
+							<h4 className='m-0 fw-bold'>UPLOAD FILE CSV</h4>
 							<p>
-								Download tempalte nya{' '}
+								Download templatenya{' '}
 								<a download href='/wasap-template.csv'>
 									disini
 								</a>

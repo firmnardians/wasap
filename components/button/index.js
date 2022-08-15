@@ -10,9 +10,9 @@ import styles from './Button.module.css';
  * @returns
  */
 
-export default memo(function Button({ title = 'Title', disabled, onClick }) {
+export default memo(function Button({ title = 'Title', className, disabled, onClick }) {
 	return (
-		<button onClick={onClick} disabled={disabled} className={styles.button}>
+		<button onClick={onClick} disabled={disabled} className={`${className} ${styles.button}`}>
 			{title}
 		</button>
 	);

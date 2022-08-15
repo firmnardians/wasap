@@ -5,6 +5,7 @@ import Meta from '../meta';
 import Button from '../components/button';
 import { useRouter } from 'next/router';
 import { validateNumber } from '../helper';
+import Link from 'next/link';
 
 export default function Dashboard() {
 	const [value, setValue] = useState('');
@@ -54,6 +55,11 @@ export default function Dashboard() {
 
 					<div className='pt-10'>
 						<Button onClick={() => handleSubmit()} disabled={value.length === 0} title='Buka aplikasi WhatsApp' />
+					</div>
+
+					<div className='mt-4 d-flex align-items-center'>
+						<p className='m-0 pe-2'>Sekarang bisa kirim multiple nomor.</p>
+						<Link href='/bulk'>Cobain</Link>
 					</div>
 				</CardCenter>
 			</main>

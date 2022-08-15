@@ -1,0 +1,86 @@
+import React, { Fragment, useState } from 'react';
+import Papa from 'papaparse';
+import { validateNumber } from '../helper';
+import { useRouter } from 'next/router';
+import Center from '../components/center';
+
+export default function BulkPage() {
+	const [dataSheet, setDataSheet] = useState([]);
+
+	const router = useRouter();
+
+	function handleChange(e) {
+		const files = e.target.files;
+
+		if (files) {
+			console.log(files[0]);
+			Papa.parse(files[0], {
+				complete: function (results) {
+					setDataSheet(results.data);
+				},
+			});
+		}
+	}
+
+	function handleSubmit(number, name) {
+		const getFirst = number.slice(0, 1);
+		const changeNumber = getFirst === '8' ? `0${number.trim()}` : number.trim();
+
+		const validate = validateNumber({ number: changeNumber });
+
+		if (validate !== false) {
+			router.push(`whatsapp://send?text=Hi, ${name}!!&phone=${validate}`);
+		}
+	}
+
+	return (
+		<div className='w-100'>
+			{dataSheet.length > 0 ? (
+				<div className='px-4'>
+					<div className='mt-4'>
+						<table className='table'>
+							<thead>
+								<tr>
+									<th scope='col'>No</th>
+									<th scope='col'>WhatsApp</th>
+									<th scope='col'>Name</th>
+									<th scope='col'>Action</th>
+								</tr>
+							</thead>
+							<tbody>
+								{dataSheet.map((item, index) => {
+									return (
+										<tr key={index}>
+											<th scope='row'>{index + 1}</th>
+											<td>{item[0]}</td>
+											<td>{item[1]}</td>
+											<td className='pointer text-primary' onClick={() => handleSubmit(item[0], item[1])}>
+												Kirim
+											</td>
+										</tr>
+									);
+								})}
+							</tbody>
+						</table>
+					</div>
+				</div>
+			) : (
+				<Center>
+					<div className='mb-2'>
+						<h4 className='m-0'>Upload File CSV</h4>
+						<p>
+							Download tempalte nya{' '}
+							<a download href='/wasap-template.csv'>
+								disini
+							</a>
+						</p>
+					</div>
+
+					<form id='myForm'>
+						<input type='file' id='csvFile' accept='.csv' onChange={(e) => handleChange(e)} />
+					</form>
+				</Center>
+			)}
+		</div>
+	);
+}
